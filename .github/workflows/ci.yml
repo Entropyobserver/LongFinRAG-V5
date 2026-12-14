@@ -1,0 +1,46 @@
+name: LongFinRAG CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify frozen benchmark files and reconstruction metadata
+        shell: bash
+        run: |
+          awk '$2 ~ /^(manifests|results\/02_eval_corpus)\// {print; n++} END {exit n != 7}' SHA256SUMS | sha256sum --strict -c -
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install -c requirements.txt \
+            numpy packaging rank-bm25 huggingface-hub tokenizers Pillow PyMuPDF
+
+      - name: Check Python and Pelle script syntax
+        run: |
+          python -m compileall -q scripts tests
+          bash -n scripts/05_dense/03_run_pelle.sh
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
