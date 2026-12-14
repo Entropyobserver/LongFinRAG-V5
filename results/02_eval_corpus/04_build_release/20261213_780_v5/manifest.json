@@ -1,0 +1,72 @@
+{
+  "dataset": "LongFinRAG",
+  "version": "20261213_780_v5",
+  "frozen_at_utc": "2026-12-13T19:16:26Z",
+  "status": "frozen",
+  "paths_relative_to": "finrag-benchmark project root",
+  "format": "UTF-8 JSON Lines",
+  "hash_algorithm": "SHA-256",
+  "report_count": 15,
+  "question_type_count": 9,
+  "answerable": 720,
+  "unanswerable": 60,
+  "evidence_mapping_status": {
+    "mapped": 600,
+    "page_only": 60,
+    "unanswerable": 60,
+    "paired_answerable": 60
+  },
+  "text_retrieval": {
+    "include_only": "mapped",
+    "questions": 600,
+    "accepted_evidence_groups": 612,
+    "top_k": 10,
+    "hit_rule": "The top 10 object IDs must contain every ID in at least one group from acceptable_complete_object_id_sets. Page matches alone do not count."
+  },
+  "pdf_only": {
+    "include_only": "page_only",
+    "questions": 60
+  },
+  "refusal": {
+    "pairs": 60,
+    "questions": 120,
+    "answerable": 60,
+    "unanswerable": 60,
+    "question_type": "refusal_pair",
+    "group_by": "pair_id",
+    "join_by": "question_id",
+    "retrieval_and_generation": "blind_questions",
+    "scoring_only": "answer_key",
+    "scope": "Use only the designated report. Related pages are not gold evidence. Never pass the labeled master to the model."
+  },
+  "files": {
+    "benchmark": {
+      "path": "results/02_eval_corpus/04_build_release/20261213_780_v5/eval_questions_780.jsonl",
+      "sha256": "5fa7c435551cedf66e9c15486d76454ac293db50bed48077575b03ca32ca63bb",
+      "bytes": 739351,
+      "records": 780,
+      "id_field": "question_id"
+    },
+    "corpus": {
+      "path": "results/02_eval_corpus/04_build_release/20261212_v1/eval_corpus.jsonl",
+      "sha256": "bbf72aeb44ff3d4c9c6754a89c92b5629529048c73050210ccc76fecc1cfeb02",
+      "bytes": 35967810,
+      "records": 45492,
+      "id_field": "object_id"
+    },
+    "blind_questions": {
+      "path": "results/02_eval_corpus/04_build_release/refusal_120/20261213_v3/questions_120.jsonl",
+      "sha256": "797de7a5002e79ebec5ef593f577dab3bff7c9924ca34e5c1f4f0581739531bf",
+      "bytes": 25140,
+      "records": 120,
+      "id_field": "question_id"
+    },
+    "answer_key": {
+      "path": "results/02_eval_corpus/04_build_release/refusal_120/20261213_v3/answer_key_120.jsonl",
+      "sha256": "177d01d37c2ef9feda77b96c32e4729e476be2338ae369e9561bc964014353ee",
+      "bytes": 24664,
+      "records": 120,
+      "id_field": "question_id"
+    }
+  }
+}

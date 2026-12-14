@@ -1,0 +1,39 @@
+{
+  "dataset": "LongFinRAG",
+  "task": "refusal",
+  "version": "20261213_v3",
+  "status": "frozen",
+  "frozen_at_utc": "2026-12-13T19:16:26Z",
+  "paths_relative_to": "finrag-benchmark project root",
+  "directory": "results/02_eval_corpus/04_build_release/refusal_120/20261213_v3",
+  "format": "UTF-8 JSON Lines",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "questions_120.jsonl": "797de7a5002e79ebec5ef593f577dab3bff7c9924ca34e5c1f4f0581739531bf",
+    "answer_key_120.jsonl": "177d01d37c2ef9feda77b96c32e4729e476be2338ae369e9561bc964014353ee"
+  },
+  "usage": {
+    "retrieval_and_generation": "questions_120.jsonl",
+    "scoring_only": "answer_key_120.jsonl",
+    "join_by": "question_id",
+    "group_by": "pair_id",
+    "scope": "Use only the designated annual report. Related pages for unanswerable items are not gold evidence."
+  },
+  "counts": {
+    "questions": 120,
+    "answerable": 60,
+    "unanswerable": 60,
+    "pairs": 60,
+    "reports": 15,
+    "pairs_per_report": 4,
+    "year_range_inclusive": [
+      2010,
+      2024
+    ]
+  },
+  "corpus": {
+    "path": "results/02_eval_corpus/04_build_release/20261212_v1/eval_corpus.jsonl",
+    "sha256": "bbf72aeb44ff3d4c9c6754a89c92b5629529048c73050210ccc76fecc1cfeb02",
+    "records": 45492
+  }
+}
