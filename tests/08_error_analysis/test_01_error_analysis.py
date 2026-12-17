@@ -9,7 +9,7 @@ from importlib import import_module
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 audit = import_module("08_error_analysis.01_analyze_retrieval_errors")
 cases = import_module("08_error_analysis.02_select_error_cases")
 bm25 = audit.bm25

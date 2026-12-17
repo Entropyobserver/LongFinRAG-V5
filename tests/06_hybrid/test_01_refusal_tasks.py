@@ -11,7 +11,7 @@ from unittest.mock import patch
 import numpy as np
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 dense = import_module("05_dense.01_evaluate_dense")
 report = dense.report
 bm25 = report.bm25

@@ -77,7 +77,7 @@ A changed source PDF or different extraction output is an error.
 Run BM25 and dense with the same task before hybrid. The chunking study does not
 produce the per-object ranking files consumed by hybrid. Use `--task refusal` for blind
 rankings; the default is retrieval. Pass each model's exact run directory, not just
-the most recent one. No API calls or GPU jobs are required for `python -m unittest discover -s tests`.
+the most recent one. No API calls or GPU jobs are required for `python -m unittest discover -s tests -t .`.
 
 ## Retrieval error analysis
 

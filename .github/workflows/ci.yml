@@ -42,5 +42,18 @@ jobs:
           python -m compileall -q scripts tests
           bash -n scripts/05_dense/03_run_pelle.sh
 
-      - name: Run offline tests
-        run: python -m unittest discover -s tests -v
+      - name: Run offline tests from all numbered stages
+        run: |
+          python - <<'PY'
+          import sys
+          import unittest
+          from pathlib import Path
+
+          suite = unittest.defaultTestLoader.discover("tests", top_level_dir=".")
+          expected = {p.with_suffix("").as_posix().replace("/", ".") for p in Path("tests").rglob("test_*.py")}
+          missing = expected.difference(sys.modules)
+          if not suite.countTestCases() or missing:
+              sys.exit(f"Empty suite or missing test modules: {sorted(missing)}")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          sys.exit(not result.wasSuccessful())
+          PY

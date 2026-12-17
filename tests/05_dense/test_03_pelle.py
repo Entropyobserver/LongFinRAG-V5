@@ -46,7 +46,7 @@ class PelleTests(unittest.TestCase):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (self.root / RUNNER.parent).mkdir(parents=True)
         (self.root / "job scratch").mkdir()
-        shutil.copyfile(Path(__file__).resolve().parents[1] / RUNNER, self.root / RUNNER)
+        shutil.copyfile(Path(__file__).resolve().parents[2] / RUNNER, self.root / RUNNER)
 
     def invoke(self, *args, fail="", code=0):
         result = subprocess.run(

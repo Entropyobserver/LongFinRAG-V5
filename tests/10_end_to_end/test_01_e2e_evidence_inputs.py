@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts" / "10_end_to_end"
+SCRIPTS = Path(__file__).resolve().parents[2] / "scripts" / "10_end_to_end"
 
 
 def load(name):

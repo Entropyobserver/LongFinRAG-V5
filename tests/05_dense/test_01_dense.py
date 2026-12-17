@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "05_dense" / "01_evaluate_dense.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "05_dense" / "01_evaluate_dense.py"
 spec = importlib.util.spec_from_file_location("dense", SCRIPT)
 dense = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dense)

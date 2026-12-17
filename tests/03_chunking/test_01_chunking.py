@@ -10,7 +10,7 @@ from unittest.mock import patch
 from tokenizers import Tokenizer, models
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts/03_chunking/01_evaluate_chunking.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts/03_chunking/01_evaluate_chunking.py"
 spec = importlib.util.spec_from_file_location("chunking", SCRIPT)
 chunking = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(chunking)

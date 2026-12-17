@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "04_bm25" / "01_evaluate_bm25.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "04_bm25" / "01_evaluate_bm25.py"
 spec = importlib.util.spec_from_file_location("bm25", SCRIPT)
 bm25 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bm25)

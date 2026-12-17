@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 import pymupdf
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 rr = import_module("07_reranker.01_evaluate_reranker")
 pdf = import_module("11_multimodal_visual_qa.01_evaluate_pdf_qa")
 builder = import_module("10_end_to_end.01_build_e2e_inputs")
